@@ -178,6 +178,9 @@ export default function Footer() {
         {
           autoAlpha: 1,
           y: 0,
+          // Avoid hiding the footer as soon as the tween is created.
+          // The starting state is applied when ScrollTrigger activates it.
+          immediateRender: false,
           duration: 0.45,
           stagger: 0.06,
           ease: "power2.out",
@@ -185,6 +188,7 @@ export default function Footer() {
             trigger: footer,
             start: "top 94%",
             once: true,
+            invalidateOnRefresh: true,
           },
         },
       );
@@ -192,6 +196,48 @@ export default function Footer() {
 
     return () => context.revert();
   }, []);
+
+  // Recalculate footer trigger positions when the public route or page height changes.
+  // The double animation frame lets the new route finish its layout before refreshing.
+  useEffect(() => {
+    let firstFrame = 0;
+    let secondFrame = 0;
+    let disposed = false;
+
+    const refreshTriggers = () => {
+      cancelAnimationFrame(firstFrame);
+      cancelAnimationFrame(secondFrame);
+
+      firstFrame = requestAnimationFrame(() => {
+        secondFrame = requestAnimationFrame(() => {
+          if (!disposed) ScrollTrigger.refresh();
+        });
+      });
+    };
+
+    refreshTriggers();
+
+    // Lazy-loaded pages, images, and fonts can change the footer's position later.
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(refreshTriggers)
+        : null;
+
+    if (resizeObserver && document.body) {
+      resizeObserver.observe(document.body);
+    }
+
+    document.fonts?.ready?.then(() => {
+      if (!disposed) refreshTriggers();
+    });
+
+    return () => {
+      disposed = true;
+      cancelAnimationFrame(firstFrame);
+      cancelAnimationFrame(secondFrame);
+      resizeObserver?.disconnect();
+    };
+  }, [pathname]);
 
   const scrollToTop = () => {
     const reducedMotion = window.matchMedia(

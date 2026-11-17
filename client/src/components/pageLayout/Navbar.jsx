@@ -41,8 +41,8 @@ const FOCUS =
 
 /* index.css sets an unlayered color on <a>, so link colors are applied inline */
 const primaryButtonStyle = {
-  backgroundColor: "var(--primary)",
-  color: "var(--text-inverse)",
+  backgroundColor: "#ea580c",
+  color: "#ffffff",
 };
 
 /* Hover styles only on devices that really hover, so a tap never leaves a link looking active */
@@ -58,19 +58,19 @@ const isLinkActive = (pathname, to) =>
   to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`);
 
 /* Pill button with a text-roll hover */
-const RollLink = ({ to, onClick, children }) => (
+const RollLink = ({ to, onClick, children, blackHover = false }) => (
   <Link
     to={to}
     onClick={onClick}
     style={primaryButtonStyle}
-    className={`group relative hidden h-10 items-center overflow-hidden whitespace-nowrap rounded-full px-5 text-sm font-semibold sm:inline-flex ${FOCUS} focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]`}
+    className={`group relative hidden h-10 items-center overflow-hidden whitespace-nowrap rounded-full px-5 text-sm font-semibold lg:inline-flex ${FOCUS} focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]`}
   >
     <span
       aria-hidden="true"
-      className={`absolute inset-0 translate-y-full rounded-full bg-[var(--primary-hover)] transition-transform duration-500 ${EASE} group-hover:translate-y-0 group-focus-visible:translate-y-0`}
+      className={`absolute inset-0 ${blackHover ? "-translate-y-full bg-black" : "translate-y-full bg-[var(--primary-hover)]"} rounded-full transition-transform duration-500 ${EASE} group-hover:translate-y-0 group-focus-visible:translate-y-0`}
     />
 
-    <span className="relative block h-5 overflow-hidden leading-5">
+    <span className="relative z-10 block h-5 overflow-hidden leading-5">
       <span
         className={`block transition-transform duration-500 ${EASE} group-hover:-translate-y-full group-focus-visible:-translate-y-full`}
       >
@@ -101,7 +101,7 @@ const Navbar = () => {
   }));
 
   const { isDark, toggleTheme } = useTheme();
-  const { user, isAuthenticated, loading, logout } = useAuth();
+  const { user, isAuthenticated, logout } = useAuth();
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -550,37 +550,40 @@ const Navbar = () => {
                 </span>
               </button>
 
-              {!loading &&
-                (isAuthenticated ? (
-                  <>
-                    <button
-                      type="button"
-                      onClick={handleLogout}
-                      className={`hidden h-10 items-center gap-1.5 rounded-full border border-[var(--border)] px-4 text-sm font-semibold text-[var(--text-muted)] transition-colors duration-200 hover:border-[var(--danger)]/30 hover:bg-[var(--danger-soft)] hover:text-[var(--danger)] lg:inline-flex ${FOCUS}`}
-                    >
-                      <LogOut size={15} />
-                      Log out
-                    </button>
+              {isAuthenticated ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className={`hidden h-10 items-center gap-1.5 rounded-full border border-[var(--border)] px-4 text-sm font-semibold text-[var(--text-muted)] transition-colors duration-200 hover:border-[var(--danger)]/30 hover:bg-[var(--danger-soft)] hover:text-[var(--danger)] lg:inline-flex ${FOCUS}`}
+                  >
+                    <LogOut size={15} />
+                    Log out
+                  </button>
 
-                    <RollLink to={dashboardPath} onClick={closeMenu}>
-                      {isAdmin ? "Admin dashboard" : "Dashboard"}
-                    </RollLink>
-                  </>
-                ) : (
-                  <>
-                    <Link
-                      to="/login"
-                      style={{ color: "var(--text)" }}
-                      className={`hidden h-10 items-center rounded-full px-4 text-sm font-medium transition-colors duration-200 hover:bg-[var(--surface-muted)] lg:inline-flex ${FOCUS}`}
-                    >
-                      Log in
-                    </Link>
+                  <RollLink to={dashboardPath} onClick={closeMenu}>
+                    {isAdmin ? "Admin dashboard" : "Dashboard"}
+                  </RollLink>
+                </>
+              ) : (
+                <>
+                  <Link
+                    to="/login"
+                    style={primaryButtonStyle}
+                    className={`group relative hidden h-10 items-center overflow-hidden rounded-full px-4 text-sm font-semibold lg:inline-flex ${FOCUS}`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-0 -translate-y-full rounded-full bg-black transition-transform duration-500 ${EASE} group-hover:translate-y-0 group-focus-visible:translate-y-0`}
+                    />
+                    <span className="relative z-10">Log in</span>
+                  </Link>
 
-                    <RollLink to="/register" onClick={closeMenu}>
-                      Get started
-                    </RollLink>
-                  </>
-                ))}
+                  <RollLink to="/register" onClick={closeMenu} blackHover>
+                    Get started
+                  </RollLink>
+                </>
+              )}
 
               {/* Mobile toggle: the hamburger morphs into a cross (and back) */}
               <button
@@ -703,18 +706,7 @@ const Navbar = () => {
                   : "translate-y-10 opacity-0"
                   }`}
               >
-                <span aria-hidden="true" className="h-2 w-2 shrink-0" />
-
                 <span>{link.label}</span>
-
-                {/* dot: always on for the open page; hover/focus preview only on devices that can hover */}
-                <span
-                  aria-hidden="true"
-                  className={`h-2 w-2 shrink-0 rounded-full bg-[var(--primary)] transition-transform duration-300 ${isActive
-                    ? "scale-100"
-                    : `scale-0 ${CAN_HOVER}:group-hover:scale-100 group-focus-visible:scale-100`
-                    }`}
-                />
               </NavLink>
             );
           })}
@@ -731,56 +723,62 @@ const Navbar = () => {
             paddingBottom: "max(2rem, env(safe-area-inset-bottom, 0px))",
           }}
         >
-          {!loading && (
-            <div className="grid grid-cols-2 gap-3">
-              {isAuthenticated ? (
-                <>
-                  <Link
-                    to={dashboardPath}
-                    tabIndex={menuOpen ? 0 : -1}
-                    onClick={closeMenu}
-                    style={primaryButtonStyle}
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors hover:!bg-[var(--primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]"
-                  >
-                    <LayoutDashboard size={16} />
-                    Dashboard
-                  </Link>
+          <div className="grid grid-cols-2 gap-3">
+            {isAuthenticated ? (
+              <>
+                <Link
+                  to={dashboardPath}
+                  tabIndex={menuOpen ? 0 : -1}
+                  onClick={closeMenu}
+                  style={primaryButtonStyle}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors hover:!bg-[var(--primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]"
+                >
+                  <LayoutDashboard size={16} />
+                  Dashboard
+                </Link>
 
-                  <button
-                    type="button"
-                    tabIndex={menuOpen ? 0 : -1}
-                    onClick={handleLogout}
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] px-4 text-sm font-semibold text-[var(--danger)] transition-colors hover:bg-[var(--danger-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]"
-                  >
-                    <LogOut size={16} />
-                    Log out
-                  </button>
-                </>
-              ) : (
-                <>
-                  <Link
-                    to="/login"
-                    tabIndex={menuOpen ? 0 : -1}
-                    onClick={closeMenu}
-                    style={{ color: "var(--text)" }}
-                    className="inline-flex min-h-12 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 text-sm font-semibold transition-colors hover:bg-[var(--surface-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]"
-                  >
-                    Log in
-                  </Link>
+                <button
+                  type="button"
+                  tabIndex={menuOpen ? 0 : -1}
+                  onClick={handleLogout}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] px-4 text-sm font-semibold text-[var(--danger)] transition-colors hover:bg-[var(--danger-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]"
+                >
+                  <LogOut size={16} />
+                  Log out
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  tabIndex={menuOpen ? 0 : -1}
+                  onClick={closeMenu}
+                  style={primaryButtonStyle}
+                  className={`group relative inline-flex min-h-12 items-center justify-center overflow-hidden rounded-full px-4 text-sm font-semibold ${FOCUS}`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-0 -translate-y-full rounded-full bg-black transition-transform duration-500 ${EASE} group-hover:translate-y-0 group-focus-visible:translate-y-0`}
+                  />
+                  <span className="relative z-10">Log in</span>
+                </Link>
 
-                  <Link
-                    to="/register"
-                    tabIndex={menuOpen ? 0 : -1}
-                    onClick={closeMenu}
-                    style={primaryButtonStyle}
-                    className="inline-flex min-h-12 items-center justify-center rounded-full px-4 text-sm font-semibold transition-colors hover:!bg-[var(--primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]"
-                  >
-                    Get started
-                  </Link>
-                </>
-              )}
-            </div>
-          )}
+                <Link
+                  to="/register"
+                  tabIndex={menuOpen ? 0 : -1}
+                  onClick={closeMenu}
+                  style={primaryButtonStyle}
+                  className={`group relative inline-flex min-h-12 items-center justify-center overflow-hidden rounded-full px-4 text-sm font-semibold ${FOCUS}`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-0 -translate-y-full rounded-full bg-black transition-transform duration-500 ${EASE} group-hover:translate-y-0 group-focus-visible:translate-y-0`}
+                  />
+                  <span className="relative z-10">Get started</span>
+                </Link>
+              </>
+            )}
+          </div>
 
           <div className="mt-6 flex items-center justify-between gap-4 text-xs text-[var(--text-subtle)]">
             <span>
