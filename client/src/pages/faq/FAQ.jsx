@@ -368,6 +368,28 @@ function FAQItem({
     );
 }
 
+/* Shared orange-to-black hover treatment for both hero buttons */
+const heroButtonClass =
+    "group relative inline-flex min-h-11 items-center justify-center gap-2 overflow-hidden rounded-xl border border-[var(--primary)] bg-[var(--primary)] px-5 text-xs font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus)]";
+
+/* Bottom links: black by default in light theme, white in dark theme (.dark class),
+   turning orange on hover. Kept here as plain CSS so it beats the global `a` / `a:hover` rules. */
+const faqLinkStyles = `
+.faq-bottom-link {
+    color: #000000;
+    transition: color 0.2s ease;
+}
+.dark .faq-bottom-link {
+    color: #ffffff;
+}
+.faq-bottom-link:hover,
+.faq-bottom-link:focus-visible,
+.dark .faq-bottom-link:hover,
+.dark .faq-bottom-link:focus-visible {
+    color: var(--primary);
+}
+`;
+
 /* =========================================================
    FAQ PAGE
 ========================================================= */
@@ -473,8 +495,9 @@ export default function FAQ() {
             ref={pageRef}
             className="min-h-screen bg-[var(--background)] text-[var(--text)]"
         >
-            <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-9 lg:px-8 lg:py-12">
+            <style>{faqLinkStyles}</style>
 
+            <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-9 lg:px-8 lg:py-12">
                 {/* =================================================
                     HERO SECTION (no container, sits on page background)
                 ================================================= */}
@@ -513,24 +536,38 @@ export default function FAQ() {
                             variants={fadeUp}
                             className="mt-8 flex flex-wrap items-center gap-3"
                         >
+                            {/* Both hero buttons: orange background, black sweep from the top on hover, white text */}
                             <a
                                 href="#faq-list"
-                                className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-transparent bg-[var(--primary)] px-5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus)]"
+                                className={heroButtonClass}
                                 style={{ color: "#ffffff" }}
                             >
-                                Explore FAQs
-                                <ArrowRight
-                                    size={15}
-                                    className="transition-transform duration-200 group-hover:translate-x-0.5"
+                                <span
+                                    aria-hidden="true"
+                                    className="absolute inset-0 -translate-y-full bg-black transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none"
                                 />
+                                <span className="relative z-10 inline-flex items-center gap-2 text-white">
+                                    Explore FAQs
+                                    <ArrowRight
+                                        size={15}
+                                        className="transition-transform duration-200 group-hover:translate-x-0.5"
+                                    />
+                                </span>
                             </a>
 
                             <a
                                 href="/contact"
-                                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-xs font-semibold text-[var(--text-muted)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
+                                className={heroButtonClass}
+                                style={{ color: "#ffffff" }}
                             >
-                                Contact support
-                                <Mail size={14} />
+                                <span
+                                    aria-hidden="true"
+                                    className="absolute inset-0 -translate-y-full bg-black transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none"
+                                />
+                                <span className="relative z-10 inline-flex items-center gap-2 text-white">
+                                    Contact support
+                                    <Mail size={14} />
+                                </span>
                             </a>
                         </motion.div>
                     </motion.div>
@@ -896,18 +933,23 @@ export default function FAQ() {
 
                     <a
                         href="/contact"
-                        className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-xl px-6 text-sm font-semibold text-white transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus)]"
+                        className="group relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden rounded-xl border border-[var(--primary)] px-6 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus)]"
                         style={{
                             backgroundColor: "var(--primary)",
                             color: "#ffffff",
                         }}
                     >
-                        Contact support
-
-                        <ArrowUpRight
-                            size={16}
-                            className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        <span
+                            aria-hidden="true"
+                            className="absolute inset-0 -translate-y-full bg-black transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none"
                         />
+                        <span className="relative z-10 inline-flex items-center gap-3 text-white">
+                            Contact support
+                            <ArrowUpRight
+                                size={16}
+                                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            />
+                        </span>
                     </a>
                 </section>
 
@@ -926,7 +968,7 @@ export default function FAQ() {
                     <div className="flex flex-wrap items-center gap-5">
                         <Link
                             to="/privacy"
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--primary)]"
+                            className="faq-bottom-link inline-flex items-center gap-1.5 text-xs font-semibold"
                         >
                             Privacy Policy
                             <ArrowUpRight size={12} />
@@ -934,7 +976,7 @@ export default function FAQ() {
 
                         <Link
                             to="/terms"
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--primary)]"
+                            className="faq-bottom-link inline-flex items-center gap-1.5 text-xs font-semibold"
                         >
                             Terms & Conditions
                             <ArrowUpRight size={12} />
@@ -942,7 +984,7 @@ export default function FAQ() {
 
                         <Link
                             to="/"
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--primary)] transition-colors hover:text-[var(--primary-hover)]"
+                            className="faq-bottom-link inline-flex items-center gap-1.5 text-xs font-semibold"
                         >
                             <ArrowRight size={13} />
                             Back to TaskFlow

@@ -340,22 +340,34 @@ export default function Register() {
         </div>
 
         <div data-reveal>
-          <button type="submit" disabled={loading} className={primaryButtonClass}
-            style={primaryButtonStyle}>
-            {loading ? (
-              <>
-                <Loader2 size={16} className="animate-spin" />
-                Creating account...
-              </>
-            ) : (
-              <>
-                Create account
-                <ArrowRight
-                  size={15}
-                  className="transition-transform duration-200 group-hover:translate-x-1"
-                />
-              </>
-            )}
+          <button
+            type="submit"
+            disabled={loading}
+            className={`${primaryButtonClass} group relative isolate overflow-hidden`}
+            style={primaryButtonStyle}
+          >
+            {/* Black hover layer sweeps from top to bottom. */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-0 origin-top scale-y-0 bg-black transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100 group-focus-visible:scale-y-100"
+            />
+
+            <span className="relative z-10 inline-flex items-center justify-center gap-2">
+              {loading ? (
+                <>
+                  <Loader2 size={16} className="animate-spin" />
+                  Creating account...
+                </>
+              ) : (
+                <>
+                  Create account
+                  <ArrowRight
+                    size={15}
+                    className="transition-transform duration-200 group-hover:translate-x-1"
+                  />
+                </>
+              )}
+            </span>
           </button>
 
           <p className="mt-3 text-center text-xs leading-5 text-[var(--text-muted)]">

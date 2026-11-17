@@ -202,22 +202,34 @@ export default function Login() {
                 </div>
 
                 <div data-reveal>
-                    <button type="submit" disabled={loading} className={primaryButtonClass}
-                        style={primaryButtonStyle}>
-                        {loading ? (
-                            <>
-                                <Loader2 size={16} className="animate-spin" />
-                                Signing in...
-                            </>
-                        ) : (
-                            <>
-                                Sign in
-                                <ArrowRight
-                                    size={15}
-                                    className="transition-transform duration-200 group-hover:translate-x-1"
-                                />
-                            </>
-                        )}
+                    <button
+                        type="submit"
+                        disabled={loading}
+                        className={`${primaryButtonClass} group relative isolate overflow-hidden`}
+                        style={{ ...primaryButtonStyle, color: "#ffffff" }}
+                    >
+                        {/* Black hover layer sweeps down from the top. */}
+                        <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 -translate-y-full rounded-[inherit] bg-black transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0"
+                        />
+
+                        <span className="relative z-10 inline-flex items-center justify-center gap-2">
+                            {loading ? (
+                                <>
+                                    <Loader2 size={16} className="animate-spin" />
+                                    Signing in...
+                                </>
+                            ) : (
+                                <>
+                                    Sign in
+                                    <ArrowRight
+                                        size={15}
+                                        className="transition-transform duration-200 group-hover:translate-x-1"
+                                    />
+                                </>
+                            )}
+                        </span>
                     </button>
                 </div>
             </form>

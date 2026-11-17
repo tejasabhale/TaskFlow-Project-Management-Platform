@@ -8,6 +8,35 @@ import MaskedLine from "../about/MaskedLine";
 import { EASE } from "../about/aboutData";
 import { EMAIL } from "./contactData";
 
+/* Links stay orange; on hover an underline draws in from the left.
+   Kept here as plain CSS so it beats the global `a` / `a:hover` rules. */
+const contactLinkStyles = `
+.contact-link,
+.contact-link:hover,
+.contact-link:focus-visible {
+    color: var(--primary);
+}
+.contact-link-text {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 2px;
+    padding-bottom: 2px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.contact-link:hover .contact-link-text,
+.contact-link:focus-visible .contact-link-text {
+    background-size: 100% 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .contact-link-text {
+        transition: none;
+    }
+}
+`;
+
 export default function ContactIntro() {
     const reduce = usePrefersReducedMotion();
     const detailsRef = useRef(null);
@@ -35,6 +64,8 @@ export default function ContactIntro() {
 
     return (
         <div>
+            <style>{contactLinkStyles}</style>
+
             <h1 className="max-w-xl text-3xl font-extrabold leading-[1.12] tracking-[-0.04em] min-[400px]:text-4xl sm:text-5xl sm:leading-[1.05] sm:tracking-[-0.045em] lg:text-6xl">
                 <MaskedLine reduce={reduce}>Questions, feedback</MaskedLine>
                 <MaskedLine reduce={reduce} delay={0.08}>
@@ -64,9 +95,11 @@ export default function ContactIntro() {
                     <dd>
                         <a
                             href={`mailto:${EMAIL}`}
-                            className="break-all text-base font-bold text-[var(--text)] transition-colors hover:text-[var(--primary)]"
+                            className="contact-link text-base font-bold"
                         >
-                            {EMAIL}
+                            <span className="contact-link-text break-all">
+                                {EMAIL}
+                            </span>
                         </a>
                     </dd>
                 </div>
@@ -79,10 +112,15 @@ export default function ContactIntro() {
                     <dd>
                         <Link
                             to="/faq"
-                            className="inline-flex items-center gap-1.5 text-base font-bold text-[var(--text)] transition-colors hover:text-[var(--primary)]"
+                            className="contact-link group inline-flex items-center gap-1.5 text-base font-bold"
                         >
-                            Read the FAQ
-                            <ArrowUpRight size={16} />
+                            <span className="contact-link-text">
+                                Read the FAQ
+                            </span>
+                            <ArrowUpRight
+                                size={16}
+                                className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                            />
                         </Link>
                     </dd>
                 </div>

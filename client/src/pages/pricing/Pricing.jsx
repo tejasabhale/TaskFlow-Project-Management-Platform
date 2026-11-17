@@ -206,14 +206,13 @@ export default function Pricing() {
 
                         <Link
                             to="/register"
-                            className="group relative mt-8 inline-flex min-h-12 w-full items-center justify-center overflow-hidden rounded-xl border border-[var(--primary)] bg-[var(--primary)] px-7 py-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus)] sm:w-auto sm:self-start lg:mt-auto"
+                            className="group relative mt-8 inline-flex min-h-12 w-full items-center justify-center overflow-hidden rounded-xl border border-[var(--primary)] bg-[var(--primary)] px-7 py-3 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus)] sm:w-auto sm:self-start lg:mt-auto"
                         >
-                            {/* black fill slides up from the bottom on hover */}
                             <span
                                 aria-hidden="true"
-                                className="absolute inset-0 translate-y-full bg-black transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-y-0 motion-reduce:transition-none"
+                                className="absolute inset-0 -translate-y-full bg-black transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none"
                             />
-                            <span className="relative z-10 text-white transition-colors duration-300 ease-out group-hover:text-[var(--primary)] motion-reduce:transition-none">
+                            <span className="relative z-10 text-white">
                                 Get Started Free
                             </span>
                         </Link>

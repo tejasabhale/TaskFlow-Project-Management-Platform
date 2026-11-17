@@ -6,6 +6,23 @@ import { EASE } from "./aboutData";
 import MaskedLine from "./MaskedLine";
 import WorkspacePreview from "./WorkspacePreview";
 
+function AnimatedButton({ as: Component, children, className = "", ...props }) {
+    return (
+        <Component
+            {...props}
+            className={`group relative inline-flex min-h-12 items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-[var(--primary)] bg-[var(--primary)] px-6 py-3.5 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus)] ${className}`}
+        >
+            <span
+                aria-hidden="true"
+                className="absolute inset-0 -translate-y-full bg-black transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none"
+            />
+            <span className="relative z-10 inline-flex items-center gap-1.5 text-white">
+                {children}
+            </span>
+        </Component>
+    );
+}
+
 export default function AboutHero() {
     const reduce = usePrefersReducedMotion();
 
@@ -46,21 +63,14 @@ export default function AboutHero() {
                         transition={{ duration: 0.7, ease: EASE, delay: 0.5 }}
                         className="mt-9 flex flex-wrap items-center gap-4"
                     >
-                        <Link
-                            to="/faq"
-                            style={{ backgroundColor: "var(--primary)", color: "#ffffff" }}
-                            className="inline-flex items-center rounded-xl px-6 py-3.5 text-sm font-bold transition-transform duration-200 hover:-translate-y-0.5"
-                        >
+                        <AnimatedButton as={Link} to="/faq">
                             Read the FAQ
-                        </Link>
+                        </AnimatedButton>
 
-                        <a
-                            href="mailto:abhaletejas4@gmail.com"
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] px-6 py-3.5 text-sm font-bold text-[var(--text)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
-                        >
+                        <AnimatedButton as="a" href="mailto:abhaletejas4@gmail.com">
                             Email us
                             <ArrowUpRight size={16} />
-                        </a>
+                        </AnimatedButton>
                     </motion.div>
                 </div>
 

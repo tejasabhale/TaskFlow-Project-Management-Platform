@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Check, KeyRound, Loader2, Mail } from "lucide-react";
+import { ArrowLeft, ArrowRight, KeyRound, Loader2, Mail } from "lucide-react";
 
 import { forgotPassword } from "../../services/auth.service.js";
 import AuthLayout, {
@@ -13,6 +13,24 @@ import AuthLayout, {
 } from "./AuthLayout";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/* Shared orange-to-black, top-to-bottom hover treatment for primary actions. */
+const primaryHoverClass =
+    "group relative isolate overflow-hidden";
+
+function PrimaryButtonContent({ children }) {
+    return (
+        <>
+            <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -translate-y-full bg-black transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0"
+            />
+            <span className="relative z-10 inline-flex items-center justify-center gap-2">
+                {children}
+            </span>
+        </>
+    );
+}
 
 export default function ForgotPassword() {
     const [email, setEmail] = useState("");
@@ -40,8 +58,7 @@ export default function ForgotPassword() {
         try {
             setLoading(true);
 
-            // The API always answers with the same message, whether or not an
-            // account exists, so the confirmation below is worded the same way.
+            // Keep the confirmation message consistent whether or not an account exists.
             await forgotPassword(normalizedEmail);
 
             setSentTo(normalizedEmail);
@@ -53,7 +70,7 @@ export default function ForgotPassword() {
 
             setError(
                 err.response?.data?.message ||
-                "We couldn't send the reset link. Please try again."
+                "We couldn't send the reset link. Please try again.",
             );
         } finally {
             setLoading(false);
@@ -92,13 +109,18 @@ export default function ForgotPassword() {
                 </p>
 
                 <div data-reveal className="mt-6 space-y-3">
-                    <Link to="/login" className={primaryButtonClass}
-                        style={primaryButtonStyle}>
-                        Back to sign in
-                        <ArrowRight
-                            size={15}
-                            className="transition-transform duration-200 group-hover:translate-x-1"
-                        />
+                    <Link
+                        to="/login"
+                        className={`${primaryButtonClass} ${primaryHoverClass}`}
+                        style={primaryButtonStyle}
+                    >
+                        <PrimaryButtonContent>
+                            Back to sign in
+                            <ArrowRight
+                                size={15}
+                                className="transition-transform duration-200 group-hover:translate-x-1"
+                            />
+                        </PrimaryButtonContent>
                     </Link>
 
                     <button
@@ -172,22 +194,28 @@ export default function ForgotPassword() {
                 </div>
 
                 <div data-reveal>
-                    <button type="submit" disabled={loading} className={primaryButtonClass}
-                        style={primaryButtonStyle}>
-                        {loading ? (
-                            <>
-                                <Loader2 size={16} className="animate-spin" />
-                                Sending link...
-                            </>
-                        ) : (
-                            <>
-                                Send reset link
-                                <ArrowRight
-                                    size={15}
-                                    className="transition-transform duration-200 group-hover:translate-x-1"
-                                />
-                            </>
-                        )}
+                    <button
+                        type="submit"
+                        disabled={loading}
+                        className={`${primaryButtonClass} ${primaryHoverClass}`}
+                        style={primaryButtonStyle}
+                    >
+                        <PrimaryButtonContent>
+                            {loading ? (
+                                <>
+                                    <Loader2 size={16} className="animate-spin" />
+                                    Sending link...
+                                </>
+                            ) : (
+                                <>
+                                    Send reset link
+                                    <ArrowRight
+                                        size={15}
+                                        className="transition-transform duration-200 group-hover:translate-x-1"
+                                    />
+                                </>
+                            )}
+                        </PrimaryButtonContent>
                     </button>
                 </div>
             </form>

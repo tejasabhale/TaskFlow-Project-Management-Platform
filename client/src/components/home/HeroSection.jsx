@@ -45,6 +45,10 @@ export default function HeroSection() {
     return () => ctx.revert();
   }, []);
 
+  // Shared orange-to-black button treatment for both hero actions.
+  const heroButtonClass =
+    "group relative inline-flex min-h-12 items-center justify-center overflow-hidden rounded-xl border border-[var(--primary)] bg-[var(--primary)] px-7 py-3 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus)]";
+
   return (
     <section
       ref={heroRef}
@@ -79,32 +83,22 @@ export default function HeroSection() {
             data-hero-fade
             className="relative z-20 mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
           >
-            <Link
-              to="/register"
-              className="group relative inline-flex min-h-12 items-center justify-center overflow-hidden rounded-xl border border-[var(--primary)] bg-[var(--primary)] px-7 py-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus)]"
-            >
-              {/* black fill slides up from the bottom on hover */}
+            <Link to="/register" className={heroButtonClass}>
+              {/* Black fill enters from the top and covers the orange background. */}
               <span
                 aria-hidden="true"
-                className="absolute inset-0 translate-y-full bg-black transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-y-0 motion-reduce:transition-none"
+                className="absolute inset-0 -translate-y-full bg-black transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none"
               />
-              <span className="relative z-10 text-white transition-colors duration-300 ease-out group-hover:text-[var(--primary)] motion-reduce:transition-none">
-                Get Started Free
-              </span>
+              <span className="relative z-10 text-white">Get Started Free</span>
             </Link>
 
-            <a
-              href="#features"
-              className="group relative inline-flex min-h-12 items-center justify-center overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-7 py-3 text-sm font-bold transition-colors duration-300 hover:border-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus)] motion-reduce:transition-none"
-            >
-              {/* orange fill slides down from the top on hover (opposite of the primary button) */}
+            <a href="#features" className={heroButtonClass}>
+              {/* Use the same top-to-bottom black hover sweep as the primary action. */}
               <span
                 aria-hidden="true"
-                className="absolute inset-0 -translate-y-full bg-[var(--primary)] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-y-0 motion-reduce:transition-none"
+                className="absolute inset-0 -translate-y-full bg-black transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none"
               />
-              <span className="relative z-10 text-[var(--text)] transition-colors duration-300 ease-out group-hover:text-black motion-reduce:transition-none">
-                Explore Features
-              </span>
+              <span className="relative z-10 text-white">Explore Features</span>
             </a>
           </div>
         </div>
