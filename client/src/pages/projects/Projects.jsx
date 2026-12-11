@@ -18,7 +18,7 @@ import {
 import { useWorkspace } from "../../hooks/useWorkspace.js";
 import { getProjects, createProject } from "../../services/project.service.js";
 import { getTasks } from "../../services/task.service.js";
-import { ProjectsGridSkeleton } from "../../components/common/Skeleton.jsx";
+import { ProjectsGridSkeleton, Skeleton } from "../../components/common/Skeleton.jsx";
 
 const projectStatuses = ["Planning", "Active", "Completed", "Archived"];
 
@@ -520,13 +520,17 @@ export default function Projects() {
                 </div>
 
                 <div className="flex min-w-0 flex-wrap items-center gap-2 sm:justify-end">
-                    <span
-                        className="text-sm"
-                        style={{ color: "var(--text-muted)" }}
-                    >
-                        {filteredProjects.length}{" "}
-                        {filteredProjects.length === 1 ? "project" : "projects"}
-                    </span>
+                    {loadingProjects ? (
+                        <Skeleton className="h-4 w-16 rounded" />
+                    ) : (
+                        <span
+                            className="text-sm"
+                            style={{ color: "var(--text-muted)" }}
+                        >
+                            {filteredProjects.length}{" "}
+                            {filteredProjects.length === 1 ? "project" : "projects"}
+                        </span>
+                    )}
 
                     {canManageMembers && (
                         <button

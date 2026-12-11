@@ -434,14 +434,18 @@ export default function Overview() {
                 </div>
 
                 <div className="mt-3 flex flex-wrap items-end justify-between gap-2">
-                  <p
-                    className={`text-2xl font-bold tabular-nums tracking-tight sm:text-3xl ${stat.tone === "danger"
-                        ? "text-[var(--danger)]"
-                        : "text-[var(--text)]"
-                      }`}
-                  >
-                    {loadingData ? "—" : stat.value}
-                  </p>
+                  {loadingData ? (
+                    <Skeleton className="h-8 w-14 rounded-lg sm:h-9" />
+                  ) : (
+                    <p
+                      className={`text-2xl font-bold tabular-nums tracking-tight sm:text-3xl ${stat.tone === "danger"
+                          ? "text-[var(--danger)]"
+                          : "text-[var(--text)]"
+                        }`}
+                    >
+                      {stat.value}
+                    </p>
+                  )}
 
                   <span className="pb-1 text-[10px] leading-4 text-[var(--text-subtle)] sm:text-[11px]">
                     {stat.helper}
@@ -653,12 +657,26 @@ export default function Overview() {
               </div>
 
               <span className="rounded-lg bg-[var(--surface-muted)] px-2.5 py-1.5 text-xs font-semibold tabular-nums text-[var(--text-muted)]">
-                {loadingData ? "—" : total}
+                {loadingData ? (
+                  <Skeleton className="h-4 w-7 rounded" />
+                ) : (
+                  total
+                )}
               </span>
             </div>
 
             <div className="mt-5 space-y-4">
-              {STATUSES.map((status) => {
+              {loadingData
+                ? STATUSES.map((status) => (
+                    <div key={status.key} aria-hidden="true">
+                      <div className="mb-2 flex items-center justify-between gap-3">
+                        <Skeleton className="h-3.5 w-20 rounded" />
+                        <Skeleton className="h-3.5 w-12 rounded" />
+                      </div>
+                      <Skeleton className="h-2 w-full rounded-full" />
+                    </div>
+                  ))
+                : STATUSES.map((status) => {
                 const count = countByStatus[status.key] || 0;
 
                 const percent = total

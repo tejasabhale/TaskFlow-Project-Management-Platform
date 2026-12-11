@@ -75,8 +75,8 @@
   --overlay: rgba(28, 25, 23, 0.45);
 
   /* Skeleton & Loader */
-  --skeleton-base: #eceae7;
-  --skeleton-highlight: rgba(255, 255, 255, 0.72);
+  --skeleton-base: #e7e5e4;
+  --skeleton-highlight: rgba(255, 255, 255, 0.85);
 
   /* Typography */
   font-family: var(--font-sans);
@@ -142,8 +142,8 @@
   --overlay: rgba(0, 0, 0, 0.65);
 
   /* Skeleton & Loader */
-  --skeleton-base: #231f1c;
-  --skeleton-highlight: rgba(255, 255, 255, 0.06);
+  --skeleton-base: #26221e;
+  --skeleton-highlight: rgba(255, 255, 255, 0.14);
 }
 
 /* ================================
@@ -746,7 +746,6 @@ button,
   0% {
     transform: translate3d(-100%, 0, 0);
   }
-  65%,
   100% {
     transform: translate3d(100%, 0, 0);
   }
@@ -796,7 +795,7 @@ button,
     var(--skeleton-highlight) 50%,
     transparent 100%
   );
-  animation: tf-shimmer 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: tf-shimmer 1.35s ease-in-out infinite;
   will-change: transform;
   pointer-events: none;
 }

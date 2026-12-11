@@ -23,7 +23,7 @@ import {
 import { useWorkspace } from "../../hooks/useWorkspace.js";
 import { getTasks, createTask } from "../../services/task.service.js";
 import { getProjects } from "../../services/project.service.js";
-import { TableRowsSkeleton } from "../../components/common/Skeleton.jsx";
+import { Skeleton, TableRowsSkeleton } from "../../components/common/Skeleton.jsx";
 import Spinner from "../../components/common/Spinner.jsx";
 
 const taskLinkStyle = { color: "var(--text)" };
@@ -1003,14 +1003,18 @@ export default function Tasks() {
                         <p className="text-xs font-medium text-[var(--text-muted)] sm:text-sm">
                             {stat.label}
                         </p>
-                        <p
-                            className={`mt-3 text-3xl font-bold tabular-nums tracking-tight ${stat.alert
-                                    ? "text-[var(--danger)]"
-                                    : "text-[var(--text)]"
-                                }`}
-                        >
-                            {loadingTasks ? "—" : stat.value}
-                        </p>
+                        {loadingTasks ? (
+                            <Skeleton className="mt-3 h-9 w-16 rounded-lg" />
+                        ) : (
+                            <p
+                                className={`mt-3 text-3xl font-bold tabular-nums tracking-tight ${stat.alert
+                                        ? "text-[var(--danger)]"
+                                        : "text-[var(--text)]"
+                                    }`}
+                            >
+                                {stat.value}
+                            </p>
+                        )}
                     </article>
                 ))}
             </section>
@@ -1023,14 +1027,16 @@ export default function Tasks() {
                             <h2 className="text-sm font-semibold sm:text-base">
                                 {canViewAllTasks ? "All tasks" : "Assigned to me"}
                             </h2>
-                            <p className="mt-1 text-xs text-[var(--text-muted)] sm:text-sm">
-                                {loadingTasks
-                                    ? "Loading tasks..."
-                                    : `${filteredTasks.length} ${filteredTasks.length === 1
+                            <div className="mt-1 text-xs text-[var(--text-muted)] sm:text-sm">
+                                {loadingTasks ? (
+                                    <Skeleton className="mt-0.5 h-4 w-28 rounded" />
+                                ) : (
+                                    `${filteredTasks.length} ${filteredTasks.length === 1
                                         ? "task"
                                         : "tasks"
-                                    } found`}
-                            </p>
+                                    } found`
+                                )}
+                            </div>
                         </div>
 
                         {(search ||
