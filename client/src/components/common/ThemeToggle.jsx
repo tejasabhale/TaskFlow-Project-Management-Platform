@@ -14,16 +14,28 @@ export default function ThemeToggle({
   return (
     <button
       type="button"
-      onClick={toggleTheme}
+      onClick={(event) => {
+        const rect = event.currentTarget.getBoundingClientRect();
+
+        toggleTheme({
+          x: rect.left + rect.width / 2,
+          y: rect.top + rect.height / 2,
+        });
+      }}
       aria-label={`Switch to ${isDark ? "light" : "dark"} mode (currently ${themePreference} mode)`}
       title={`Switch to ${isDark ? "light" : "dark"} mode`}
       className={`inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-colors duration-200 hover:border-[var(--border-strong)] hover:bg-[var(--surface-muted)] ${focusRing} ${className}`}
     >
-      {isDark ? (
-        <Sun size={size} className="text-[var(--primary)] transition-transform duration-200 hover:rotate-45" aria-hidden="true" />
-      ) : (
-        <Moon size={size} className="text-[var(--primary)] transition-transform duration-200 hover:-rotate-12" aria-hidden="true" />
-      )}
+      <span className="theme-toggle-icon text-[var(--primary)]" aria-hidden="true">
+        <Sun
+          size={size}
+          className={`theme-toggle-symbol ${isDark ? "is-active" : "is-inactive"}`}
+        />
+        <Moon
+          size={size}
+          className={`theme-toggle-symbol ${isDark ? "is-inactive" : "is-active"}`}
+        />
+      </span>
       {showLabel && (
         <span className="text-sm font-medium">
           {isDark ? "Light mode" : "Dark mode"}

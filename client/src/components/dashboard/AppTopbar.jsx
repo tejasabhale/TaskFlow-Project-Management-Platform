@@ -182,35 +182,34 @@ export default function AppTopbar({ sidebarOpen, onToggleSidebar }) {
         {/* Theme toggle */}
         <button
           type="button"
-          onClick={toggleTheme}
+          onClick={(event) => {
+            const rect = event.currentTarget.getBoundingClientRect();
+
+            toggleTheme({
+              x: rect.left + rect.width / 2,
+              y: rect.top + rect.height / 2,
+            });
+          }}
           aria-label={`Switch to ${isDarkMode ? "light" : "dark"} theme`}
           title={`Switch to ${isDarkMode ? "light" : "dark"} theme`}
           className={iconButtonClass}
         >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={isDarkMode ? "sun" : "moon"}
-              initial={
-                reduceMotion
-                  ? false
-                  : { opacity: 0, rotate: -35, scale: 0.7 }
-              }
-              animate={{ opacity: 1, rotate: 0, scale: 1 }}
-              exit={
-                reduceMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, rotate: 35, scale: 0.7 }
-              }
-              transition={{ duration: 0.18 }}
-              className="flex items-center justify-center"
-            >
-              {isDarkMode ? (
-                <Sun size={18} strokeWidth={1.8} />
-              ) : (
-                <Moon size={18} strokeWidth={1.8} />
-              )}
-            </motion.span>
-          </AnimatePresence>
+          <span className="theme-toggle-icon" aria-hidden="true">
+            <Sun
+              size={18}
+              strokeWidth={1.8}
+              className={`theme-toggle-symbol ${
+                isDarkMode ? "is-active" : "is-inactive"
+              }`}
+            />
+            <Moon
+              size={18}
+              strokeWidth={1.8}
+              className={`theme-toggle-symbol ${
+                isDarkMode ? "is-inactive" : "is-active"
+              }`}
+            />
+          </span>
         </button>
 
         {/* Account menu */}
