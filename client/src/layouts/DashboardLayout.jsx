@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Lenis from "lenis";
 import gsap from "gsap";
@@ -6,6 +6,7 @@ import "lenis/dist/lenis.css";
 
 import Sidebar from "../components/dashboard/Sidebar";
 import AppTopbar from "../components/dashboard/AppTopbar";
+import { DashboardContentSkeleton } from "../components/common/Skeleton";
 
 export default function DashboardLayout() {
   const location = useLocation();
@@ -108,7 +109,9 @@ export default function DashboardLayout() {
             ref={contentRef}
             className="mx-auto min-h-full w-full max-w-7xl px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-8"
           >
-            <Outlet />
+            <Suspense fallback={<DashboardContentSkeleton />}>
+              <Outlet />
+            </Suspense>
           </div>
         </main>
       </div>

@@ -12,15 +12,14 @@ import FAQ from "../pages/faq/FAQ";
 import About from "../pages/about/About";
 import Contact from "../pages/contact/Contact";
 import Pricing from "../pages/pricing/Pricing";
+import Home from "../pages/home/Home";
+import Login from "../pages/auth/Login";
+import Register from "../pages/auth/Register";
+import VerifyOtp from "../pages/auth/VerifyOtp";
+import ForgotPassword from "../pages/auth/ForgotPassword";
+import ResetPassword from "../pages/auth/ResetPassword";
 
-// Lazy load route pages for performance & code splitting
-const Home = lazy(() => import("../pages/home/Home"));
-const Login = lazy(() => import("../pages/auth/Login"));
-const Register = lazy(() => import("../pages/auth/Register"));
-const VerifyOtp = lazy(() => import("../pages/auth/VerifyOtp"));
-const ForgotPassword = lazy(() => import("../pages/auth/ForgotPassword"));
-const ResetPassword = lazy(() => import("../pages/auth/ResetPassword"));
-
+// Lazy load dashboard & fallback routes for code splitting
 const Overview = lazy(() => import("../pages/overview/Overview"));
 const Tasks = lazy(() => import("../pages/tasks/Tasks"));
 const TaskDetails = lazy(() => import("../pages/tasks/TaskDetails"));

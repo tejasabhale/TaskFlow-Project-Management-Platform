@@ -273,3 +273,43 @@ export function DetailsSkeleton({ layout = "two-column", label = "Loading detail
     </div>
   );
 }
+
+export function DashboardContentSkeleton() {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      aria-label="Loading page"
+      className="space-y-6"
+    >
+      <span className="sr-only">Loading page...</span>
+
+      <div aria-hidden="true" className="flex items-center justify-between gap-4">
+        <div className="space-y-2">
+          <Skeleton className="h-7 w-44" />
+          <Skeleton className="h-4 w-64 max-w-full" />
+        </div>
+        <Skeleton className="h-10 w-28 rounded-xl" />
+      </div>
+
+      <div aria-hidden="true" className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        {Array.from({ length: 4 }).map((_, idx) => (
+          <div
+            key={idx}
+            className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 space-y-3"
+          >
+            <Skeleton className="h-3.5 w-20" />
+            <Skeleton className="h-8 w-14" />
+          </div>
+        ))}
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="rounded-xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden"
+      >
+        <TableRowsSkeleton rows={5} asTableRows={false} />
+      </div>
+    </div>
+  );
+}
