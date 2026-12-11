@@ -1,58 +1,48 @@
-import { Skeleton, SkeletonText } from "./Skeleton";
+import { DashboardContentSkeleton, Skeleton, SkeletonText } from "./Skeleton";
 
 /*
- * Production-grade full-screen route & auth skeleton loader.
+ * Unified skeleton loader matching the exact layout of each route group.
  * - Uses GPU-composited CSS shimmer & top indeterminate progress bar.
  * - Supports:
- *   - `variant="dashboard"`: app shell skeleton (topbar + sidebar + content)
+ *   - `variant="dashboard"`: matches DashboardLayout (sticky topbar + centered max-w-7xl content)
  *   - `variant="public"`: marketing/public page skeleton (navbar + hero + feature cards)
- *   - `variant="auth"`: centered authentication card skeleton
+ *   - `variant="auth"`: inline centered authentication card skeleton (keeps Navbar & Footer visible)
  */
 
 function Loader({ label = "Loading", variant = "dashboard" }) {
   if (variant === "auth") {
     return (
-      <div
+      <main
         role="status"
         aria-live="polite"
         aria-busy="true"
-        className="fixed inset-0 z-[100] flex min-h-[100dvh] flex-col bg-[var(--background)]"
+        className="relative isolate flex min-h-[calc(100dvh-4rem)] items-center justify-center overflow-hidden bg-[var(--background)] px-5 py-10 sm:px-8 sm:py-14"
       >
         <span className="sr-only">{label}</span>
 
-        <div className="tf-progress-track h-0.5 w-full shrink-0" aria-hidden="true">
-          <div className="tf-progress-bar" />
-        </div>
-
         <div
           aria-hidden="true"
-          className="flex flex-1 items-center justify-center px-4 py-10"
+          className="w-full max-w-[30rem] space-y-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8"
         >
-          <div className="w-full max-w-md space-y-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-sm)] sm:p-8">
-            <div className="space-y-2.5">
-              <Skeleton className="h-9 w-9 rounded-xl" />
-              <Skeleton className="h-6 w-44" />
-              <Skeleton className="h-3.5 w-64 max-w-full" />
-            </div>
+          <div className="flex flex-col items-center space-y-3 text-center">
+            <Skeleton className="h-12 w-12 rounded-xl" />
+            <Skeleton className="h-7 w-44" />
+            <Skeleton className="h-4 w-64 max-w-full" />
+          </div>
 
-            <div className="space-y-4">
-              <div className="space-y-1.5">
-                <Skeleton className="h-3.5 w-20" />
-                <Skeleton className="h-11 w-full rounded-xl" />
-              </div>
-              <div className="space-y-1.5">
-                <Skeleton className="h-3.5 w-24" />
-                <Skeleton className="h-11 w-full rounded-xl" />
-              </div>
-              <Skeleton className="h-11 w-full rounded-xl" />
+          <div className="space-y-4 pt-2">
+            <div className="space-y-2">
+              <Skeleton className="h-3.5 w-20" />
+              <Skeleton className="h-12 w-full rounded-xl" />
             </div>
-
-            <div className="flex justify-center pt-1">
-              <Skeleton className="h-3.5 w-44" />
+            <div className="space-y-2">
+              <Skeleton className="h-3.5 w-24" />
+              <Skeleton className="h-12 w-full rounded-xl" />
             </div>
+            <Skeleton className="h-12 w-full rounded-xl" />
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -118,7 +108,7 @@ function Loader({ label = "Loading", variant = "dashboard" }) {
       role="status"
       aria-live="polite"
       aria-busy="true"
-      className="tf-loader-enter fixed inset-0 z-[100] flex min-h-[100dvh] flex-col overflow-hidden bg-[var(--background)]"
+      className="flex h-dvh min-h-0 flex-col overflow-hidden bg-[var(--surface-muted)]"
     >
       <span className="sr-only">{label}</span>
 
@@ -127,58 +117,30 @@ function Loader({ label = "Loading", variant = "dashboard" }) {
         <div className="tf-progress-bar" />
       </div>
 
-      <div aria-hidden="true" className="flex min-h-0 flex-1 flex-col">
-        {/* Top bar */}
-        <div className="flex h-16 shrink-0 items-center justify-between border-b border-[var(--border)] bg-[var(--surface)] px-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <Skeleton className="h-9 w-9 rounded-full" />
-            <Skeleton className="h-4 w-28" />
-          </div>
-          <div className="flex items-center gap-3">
-            <Skeleton className="hidden h-4 w-20 sm:block" />
-            <Skeleton className="h-9 w-9 rounded-full" />
-          </div>
-        </div>
-
-        <div className="flex min-h-0 flex-1">
-          {/* Sidebar (hidden on small screens) */}
-          <div className="hidden w-60 shrink-0 space-y-2.5 border-r border-[var(--border)] bg-[var(--surface)] p-4 md:block">
-            <Skeleton className="mb-4 h-11 w-full rounded-xl" />
-            <Skeleton className="h-9 w-full rounded-xl" />
-            <Skeleton className="h-9 w-full rounded-xl" />
-            <Skeleton className="h-9 w-full rounded-xl" />
-            <Skeleton className="h-9 w-full rounded-xl" />
-            <Skeleton className="h-9 w-3/4 rounded-xl" />
-          </div>
-
-          {/* Main content */}
-          <div className="flex min-w-0 flex-1 flex-col gap-6 p-4 sm:p-6">
-            {/* Page title + action */}
-            <div className="flex items-center justify-between gap-4">
-              <div className="w-1/2 space-y-2.5">
-                <Skeleton className="h-6 w-2/3" />
-                <Skeleton className="h-3.5 w-1/2" />
-              </div>
-              <Skeleton className="h-10 w-28 rounded-xl" />
-            </div>
-
-            {/* Stat blocks */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <Skeleton className="h-24 rounded-2xl" />
-              <Skeleton className="h-24 rounded-2xl" />
-              <Skeleton className="hidden h-24 rounded-2xl sm:block" />
-            </div>
-
-            {/* List rows */}
-            <div className="flex-1 space-y-3">
-              <Skeleton className="h-14 w-full rounded-xl" />
-              <Skeleton className="h-14 w-full rounded-xl" />
-              <Skeleton className="h-14 w-full rounded-xl" />
-              <Skeleton className="h-14 w-full rounded-xl" />
-            </div>
+      {/* Top bar matching AppTopbar */}
+      <header
+        aria-hidden="true"
+        className="flex min-h-16 shrink-0 items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface)] px-4 sm:px-6 lg:px-8"
+      >
+        <div className="flex items-center gap-3 sm:gap-4">
+          <Skeleton className="size-10 rounded-xl" />
+          <div className="space-y-1.5">
+            <Skeleton className="h-3 w-24 rounded" />
+            <Skeleton className="h-4 w-28 rounded" />
           </div>
         </div>
-      </div>
+        <div className="flex items-center gap-2">
+          <Skeleton className="size-10 rounded-xl" />
+          <Skeleton className="h-10 w-28 rounded-xl" />
+        </div>
+      </header>
+
+      {/* Main content matching DashboardLayout */}
+      <main aria-hidden="true" className="min-h-0 flex-1 overflow-hidden">
+        <div className="mx-auto w-full max-w-7xl px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
+          <DashboardContentSkeleton />
+        </div>
+      </main>
     </div>
   );
 }

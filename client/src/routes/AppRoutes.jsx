@@ -18,16 +18,15 @@ import Register from "../pages/auth/Register";
 import VerifyOtp from "../pages/auth/VerifyOtp";
 import ForgotPassword from "../pages/auth/ForgotPassword";
 import ResetPassword from "../pages/auth/ResetPassword";
+import Overview from "../pages/overview/Overview";
+import Tasks from "../pages/tasks/Tasks";
+import TaskDetails from "../pages/tasks/TaskDetails";
+import Projects from "../pages/projects/Projects";
+import ProjectDetails from "../pages/projects/ProjectDetails";
+import Members from "../pages/members/Members";
+import MemberDetails from "../pages/members/MemberDetails";
+import Profile from "../pages/profile/Profile";
 
-// Lazy load dashboard & fallback routes for code splitting
-const Overview = lazy(() => import("../pages/overview/Overview"));
-const Tasks = lazy(() => import("../pages/tasks/Tasks"));
-const TaskDetails = lazy(() => import("../pages/tasks/TaskDetails"));
-const Projects = lazy(() => import("../pages/projects/Projects"));
-const ProjectDetails = lazy(() => import("../pages/projects/ProjectDetails"));
-const Members = lazy(() => import("../pages/members/Members"));
-const MemberDetails = lazy(() => import("../pages/members/MemberDetails"));
-const Profile = lazy(() => import("../pages/profile/Profile"));
 const NotFound = lazy(() => import("../pages/errors/NotFound"));
 
 const AppRoutes = () => {
