@@ -17,13 +17,13 @@ import {
   Clock3,
   FolderKanban,
   ListTodo,
-  Loader2,
   RefreshCw,
 } from "lucide-react";
 
 import { useWorkspace } from "../../hooks/useWorkspace.js";
 import { getProjects } from "../../services/project.service.js";
 import { getTasks } from "../../services/task.service.js";
+import { Skeleton, TableRowsSkeleton } from "../../components/common/Skeleton.jsx";
 
 const taskLinkStyle = { color: "var(--text)" };
 
@@ -479,16 +479,7 @@ export default function Overview() {
           </div>
 
           {loadingData ? (
-            <div className="flex min-h-56 flex-col items-center justify-center px-5 py-12 text-center">
-              <Loader2
-                size={22}
-                className="animate-spin text-[var(--primary)]"
-              />
-
-              <p className="mt-3 text-sm text-[var(--text-muted)]">
-                Loading tasks...
-              </p>
-            </div>
+            <TableRowsSkeleton rows={4} asTableRows={false} />
           ) : recentTasks.length === 0 ? (
             <div className="flex min-h-56 flex-col items-center justify-center px-5 py-12 text-center">
               <span className="flex size-11 items-center justify-center rounded-xl bg-[var(--surface-muted)] text-[var(--text-muted)]">
@@ -738,9 +729,22 @@ export default function Overview() {
             </div>
 
             {loadingData ? (
-              <div className="flex items-center gap-2 py-8 text-xs text-[var(--text-muted)]">
-                <Loader2 size={15} className="animate-spin" />
-                Loading projects...
+              <div
+                role="status"
+                aria-live="polite"
+                aria-label="Loading projects"
+                className="space-y-3 py-2"
+              >
+                <span className="sr-only">Loading projects...</span>
+                {Array.from({ length: 3 }).map((_, idx) => (
+                  <div key={idx} className="flex items-center justify-between gap-3 py-1.5">
+                    <div className="space-y-1.5">
+                      <Skeleton className="h-3.5 w-32" />
+                      <Skeleton className="h-2.5 w-20" />
+                    </div>
+                    <Skeleton className="h-5 w-12 rounded-full" />
+                  </div>
+                ))}
               </div>
             ) : projectRows.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-8 text-center">

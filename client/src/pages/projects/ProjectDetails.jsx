@@ -12,7 +12,6 @@ import {
     Clock3,
     ClipboardList,
     FolderKanban,
-    Loader2,
     Pencil,
     RefreshCw,
     Save,
@@ -27,6 +26,11 @@ import {
     deleteProject,
 } from "../../services/project.service.js";
 import { getTasks } from "../../services/task.service.js";
+import {
+    DetailsSkeleton,
+    TableRowsSkeleton,
+} from "../../components/common/Skeleton.jsx";
+import Spinner from "../../components/common/Spinner.jsx";
 
 /* index.css sets an unlayered color on <a>, so link colors are inline */
 const textLinkStyle = { color: "var(--text)" };
@@ -719,9 +723,8 @@ export default function ProjectDetails() {
 
     if (loading) {
         return (
-            <div className="flex min-h-64 items-center justify-center gap-3 px-4 text-sm text-[var(--text-muted)]">
-                <Loader2 size={18} className="animate-spin text-[var(--primary)]" />
-                Loading project details...
+            <div className={pageWrap}>
+                <DetailsSkeleton label="Loading project details..." />
             </div>
         );
     }
@@ -840,7 +843,7 @@ export default function ProjectDetails() {
                             className={`${btnDanger} sm:order-3`}
                         >
                             {deleting ? (
-                                <Loader2 size={15} className="animate-spin" />
+                                <Spinner size={15} />
                             ) : (
                                 <Trash2 size={15} />
                             )}
@@ -1003,7 +1006,7 @@ export default function ProjectDetails() {
                                             className={btnPrimary}
                                         >
                                             {saving ? (
-                                                <Loader2 size={15} className="animate-spin" />
+                                                <Spinner size={15} />
                                             ) : (
                                                 <Save size={15} />
                                             )}
@@ -1051,15 +1054,7 @@ export default function ProjectDetails() {
                         )}
 
                         {loadingTasks ? (
-                            <div className="px-6 py-14 text-center">
-                                <Loader2
-                                    size={20}
-                                    className="mx-auto animate-spin text-[var(--primary)]"
-                                />
-                                <p className="mt-3 text-sm text-[var(--text-muted)]">
-                                    Loading project tasks...
-                                </p>
-                            </div>
+                            <TableRowsSkeleton rows={4} asTableRows={false} />
                         ) : tasks.length === 0 ? (
                             <div className="px-6 py-14 text-center">
                                 <ClipboardList

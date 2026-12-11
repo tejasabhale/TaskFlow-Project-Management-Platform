@@ -12,7 +12,6 @@ import {
     AlertCircle,
     AtSign,
     CalendarDays,
-    Loader2,
     Mail,
     Phone,
     RefreshCw,
@@ -21,6 +20,7 @@ import {
 } from "lucide-react";
 
 import { getUserProfileById } from "../../services/profile.service.js";
+import { DetailsSkeleton } from "../../components/common/Skeleton.jsx";
 
 /* Full available dashboard width */
 const pageWrap =
@@ -267,18 +267,8 @@ export default function MemberDetails() {
 
     if (loading) {
         return (
-            <div
-                className={`${pageWrap} flex min-h-[60vh] items-center justify-center`}
-                role="status"
-                aria-live="polite"
-            >
-                <div className="flex items-center gap-3 text-sm text-[var(--text-muted)]">
-                    <Loader2
-                        size={19}
-                        className="animate-spin text-[var(--primary)]"
-                    />
-                    Loading member details...
-                </div>
+            <div className={pageWrap}>
+                <DetailsSkeleton layout="member" label="Loading member details..." />
             </div>
         );
     }

@@ -24,6 +24,7 @@ import {
     updateMyProfile,
 } from "../../services/profile.service.js";
 import { useAuth } from "../../hooks/useAuth.js";
+import { Skeleton } from "../../components/common/Skeleton.jsx";
 
 const focusRing =
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]";
@@ -206,9 +207,6 @@ function Avatar({ src, name, className = "", onError }) {
 }
 
 function ProfileSkeleton() {
-    const pulse =
-        "animate-pulse bg-[var(--surface-muted)] motion-reduce:animate-none";
-
     return (
         <div
             className={pageClass}
@@ -216,16 +214,15 @@ function ProfileSkeleton() {
             aria-live="polite"
             aria-label="Loading profile"
         >
+            <span className="sr-only">Loading profile...</span>
             <div className={`w-full p-5 sm:p-6 lg:p-8 ${cardClass}`}>
                 <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-                    <div
-                        className={`size-20 shrink-0 rounded-full sm:size-24 ${pulse}`}
-                    />
+                    <Skeleton className="size-20 shrink-0 rounded-full sm:size-24" />
 
-                    <div className="flex-1 space-y-2">
-                        <div className={`h-5 w-40 rounded-lg ${pulse}`} />
-                        <div className={`h-3.5 w-24 rounded-lg ${pulse}`} />
-                        <div className={`h-5 w-32 rounded-full ${pulse}`} />
+                    <div className="flex-1 space-y-2.5">
+                        <Skeleton className="h-5 w-40" />
+                        <Skeleton className="h-3.5 w-24" />
+                        <Skeleton className="h-5 w-32 rounded-full" />
                     </div>
                 </div>
             </div>
@@ -236,11 +233,11 @@ function ProfileSkeleton() {
                         key={index}
                         className={`flex items-center gap-3 p-4 ${cardClass}`}
                     >
-                        <div className={`size-10 shrink-0 rounded-full ${pulse}`} />
+                        <Skeleton className="size-10 shrink-0 rounded-full" />
 
                         <div className="flex-1 space-y-1.5">
-                            <div className={`h-2.5 w-16 rounded ${pulse}`} />
-                            <div className={`h-3.5 w-28 rounded ${pulse}`} />
+                            <Skeleton className="h-2.5 w-16 rounded" />
+                            <Skeleton className="h-3.5 w-28 rounded" />
                         </div>
                     </div>
                 ))}

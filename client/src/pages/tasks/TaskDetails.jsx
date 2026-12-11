@@ -11,7 +11,6 @@ import {
     ExternalLink,
     FileText,
     FolderKanban,
-    Loader2,
     Paperclip,
     Pencil,
     RefreshCw,
@@ -29,6 +28,8 @@ import {
     uploadTaskAttachment,
     deleteTaskAttachment,
 } from "../../services/task.service.js";
+import { DetailsSkeleton } from "../../components/common/Skeleton.jsx";
+import Spinner from "../../components/common/Spinner.jsx";
 import {
     getWorkspaceById,
     getWorkspaceMembers,
@@ -697,9 +698,8 @@ export default function TaskDetails() {
 
     if (loading) {
         return (
-            <div className="flex min-h-64 items-center justify-center gap-3 text-sm text-[var(--text-muted)]">
-                <Loader2 size={18} className="animate-spin text-[var(--primary)]" />
-                Loading task details...
+            <div className="mx-auto max-w-5xl px-1 py-2 sm:px-2 sm:py-4">
+                <DetailsSkeleton label="Loading task details..." />
             </div>
         );
     }
@@ -806,7 +806,7 @@ export default function TaskDetails() {
                                     className={btnPrimary}
                                 >
                                     {saving ? (
-                                        <Loader2 size={15} className="animate-spin" />
+                                        <Spinner size={15} />
                                     ) : (
                                         <Save size={15} />
                                     )}
@@ -832,7 +832,7 @@ export default function TaskDetails() {
                             className={btnDanger}
                         >
                             {deleting ? (
-                                <Loader2 size={15} className="animate-spin" />
+                                <Spinner size={15} />
                             ) : (
                                 <Trash2 size={15} />
                             )}
@@ -1066,7 +1066,7 @@ export default function TaskDetails() {
                                 className={`${btnPrimary} w-full sm:w-auto`}
                             >
                                 {uploading ? (
-                                    <Loader2 size={15} className="animate-spin" />
+                                    <Spinner size={15} />
                                 ) : (
                                     <Upload size={15} />
                                 )}
@@ -1079,7 +1079,7 @@ export default function TaskDetails() {
                                 role="status"
                                 className="flex items-center gap-3 border-b border-[var(--border)] bg-[var(--primary-soft)] px-5 py-3 text-sm text-[var(--primary-text)] sm:px-6"
                             >
-                                <Loader2 size={16} className="shrink-0 animate-spin" />
+                                <Spinner size={16} />
                                 Uploading files. Keep this page open.
                             </div>
                         )}
@@ -1153,7 +1153,7 @@ export default function TaskDetails() {
                                                 className="flex size-10 shrink-0 items-center justify-center rounded-lg text-[var(--text-subtle)] hover:bg-[var(--danger-soft)] hover:text-[var(--danger)] disabled:cursor-not-allowed disabled:opacity-50"
                                             >
                                                 {isRemoving ? (
-                                                    <Loader2 size={17} className="animate-spin" />
+                                                    <Spinner size={17} />
                                                 ) : (
                                                     <Trash2 size={17} />
                                                 )}

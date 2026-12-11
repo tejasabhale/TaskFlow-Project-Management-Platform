@@ -21,6 +21,7 @@ import {
 import { useWorkspace } from "../../hooks/useWorkspace.js";
 import { createWorkspace } from "../../services/workspace.service.js";
 import { useAuth } from "../../hooks/useAuth.js";
+import { Skeleton } from "../common/Skeleton.jsx";
 
 /* ---------- Constants & helpers ---------- */
 
@@ -273,12 +274,21 @@ function WorkspaceSelect({
         </span>
 
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm font-bold text-[var(--text)]">
-            {triggerText}
-          </span>
-          <span className="mt-0.5 block truncate text-[11px] font-medium text-[var(--text-muted)]">
-            {subtitle}
-          </span>
+          {loading ? (
+            <span className="block space-y-1.5" aria-label="Loading workspaces">
+              <Skeleton className="h-3.5 w-28 rounded" />
+              <Skeleton className="h-2.5 w-16 rounded" />
+            </span>
+          ) : (
+            <>
+              <span className="block truncate text-sm font-bold text-[var(--text)]">
+                {triggerText}
+              </span>
+              <span className="mt-0.5 block truncate text-[11px] font-medium text-[var(--text-muted)]">
+                {subtitle}
+              </span>
+            </>
+          )}
         </span>
 
         <ChevronsUpDown

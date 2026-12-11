@@ -74,6 +74,10 @@
   /* Overlay */
   --overlay: rgba(28, 25, 23, 0.45);
 
+  /* Skeleton & Loader */
+  --skeleton-base: #eceae7;
+  --skeleton-highlight: rgba(255, 255, 255, 0.72);
+
   /* Typography */
   font-family: var(--font-sans);
   font-optical-sizing: auto;
@@ -136,6 +140,10 @@
 
   /* Overlay */
   --overlay: rgba(0, 0, 0, 0.65);
+
+  /* Skeleton & Loader */
+  --skeleton-base: #231f1c;
+  --skeleton-highlight: rgba(255, 255, 255, 0.06);
 }
 
 /* ================================
@@ -729,6 +737,101 @@ button,
 }
 
 /* ================================
+   Loaders & Skeleton Animations
+   GPU-composited shimmer, indeterminate top bar,
+   smooth spinner, and entrance fade.
+================================ */
+
+@keyframes tf-shimmer {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  65%,
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@keyframes tf-progress-indeterminate {
+  0% {
+    transform: translate3d(-100%, 0, 0) scaleX(0.35);
+  }
+  50% {
+    transform: translate3d(15%, 0, 0) scaleX(0.6);
+  }
+  100% {
+    transform: translate3d(110%, 0, 0) scaleX(0.35);
+  }
+}
+
+@keyframes tf-loader-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tf-skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--skeleton-base);
+}
+
+.tf-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-100%, 0, 0);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--skeleton-highlight) 50%,
+    transparent 100%
+  );
+  animation: tf-shimmer 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.tf-progress-track {
+  position: relative;
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+.tf-progress-bar {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--primary) 45%,
+    var(--brand) 75%,
+    transparent 100%
+  );
+  animation: tf-progress-indeterminate 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+.tf-loader-enter {
+  animation: tf-loader-fade-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tf-spinner {
+  animation: tf-spin 0.72s linear infinite;
+  will-change: transform;
+}
+
+/* ================================
    Accessibility
 ================================ */
 
@@ -753,5 +856,20 @@ button,
   .menu-toggle-symbol {
     transition: none !important;
     transform: none !important;
+  }
+
+  .tf-skeleton::after,
+  .tf-progress-bar {
+    animation: none !important;
+    transform: none !important;
+    opacity: 0.35;
+  }
+
+  .tf-loader-enter {
+    animation: none !important;
+  }
+
+  .tf-spinner {
+    animation-duration: 1.6s !important;
   }
 }

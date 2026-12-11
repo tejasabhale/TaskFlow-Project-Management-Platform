@@ -33,7 +33,7 @@ const NotFound = lazy(() => import("../pages/errors/NotFound"));
 
 const AppRoutes = () => {
   return (
-    <Suspense fallback={<Loader />}>
+    <Suspense fallback={<Loader variant="minimal" />}>
       <Routes>
         {/* Public routes */}
         <Route element={<PublicLayout />}>

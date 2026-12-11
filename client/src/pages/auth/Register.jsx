@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowRight, Check, Loader2, UserPlus } from "lucide-react";
+import { ArrowRight, Check, UserPlus } from "lucide-react";
 
 import { registerUser } from "../../services/auth.service.js";
+import Spinner from "../../components/common/Spinner";
 import AuthLayout, {
   AuthBanner,
   PasswordInput,
@@ -355,7 +356,7 @@ export default function Register() {
             <span className="relative z-10 inline-flex items-center justify-center gap-2">
               {loading ? (
                 <>
-                  <Loader2 size={16} className="animate-spin" />
+                  <Spinner size={16} />
                   Creating account...
                 </>
               ) : (

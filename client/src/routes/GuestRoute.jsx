@@ -6,7 +6,7 @@ const GuestRoute = () => {
   const { loading, isAuthenticated } = useAuth();
 
   if (loading) {
-    return <Loader />;
+    return <Loader variant="minimal" label="Checking session" />;
   }
 
   if (isAuthenticated) {

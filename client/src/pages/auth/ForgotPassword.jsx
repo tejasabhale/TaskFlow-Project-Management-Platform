@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, KeyRound, Loader2, Mail } from "lucide-react";
+import { ArrowLeft, ArrowRight, KeyRound, Mail } from "lucide-react";
 
 import { forgotPassword } from "../../services/auth.service.js";
+import Spinner from "../../components/common/Spinner";
 import AuthLayout, {
     AuthBanner,
     accentLinkStyle,
@@ -203,7 +204,7 @@ export default function ForgotPassword() {
                         <PrimaryButtonContent>
                             {loading ? (
                                 <>
-                                    <Loader2 size={16} className="animate-spin" />
+                                    <Spinner size={16} />
                                     Sending link...
                                 </>
                             ) : (

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ArrowRight, Loader2, LogIn } from "lucide-react";
+import { ArrowRight, LogIn } from "lucide-react";
 
 import { useAuth } from "../../hooks/useAuth";
+import Spinner from "../../components/common/Spinner";
 import AuthLayout, {
     AuthBanner,
     PasswordInput,
@@ -217,7 +218,7 @@ export default function Login() {
                         <span className="relative z-10 inline-flex items-center justify-center gap-2">
                             {loading ? (
                                 <>
-                                    <Loader2 size={16} className="animate-spin" />
+                                    <Spinner size={16} />
                                     Signing in...
                                 </>
                             ) : (

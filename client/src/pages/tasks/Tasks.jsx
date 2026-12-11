@@ -13,7 +13,6 @@ import {
     AlertCircle,
     Check,
     ChevronDown,
-    Loader2,
     Paperclip,
     Plus,
     RefreshCw,
@@ -24,6 +23,8 @@ import {
 import { useWorkspace } from "../../hooks/useWorkspace.js";
 import { getTasks, createTask } from "../../services/task.service.js";
 import { getProjects } from "../../services/project.service.js";
+import { TableRowsSkeleton } from "../../components/common/Skeleton.jsx";
+import Spinner from "../../components/common/Spinner.jsx";
 
 const taskLinkStyle = { color: "var(--text)" };
 
@@ -1128,20 +1129,7 @@ export default function Tasks() {
 
                         <tbody>
                             {loadingTasks ? (
-                                <tr>
-                                    <td
-                                        colSpan={columnCount}
-                                        className="px-4 py-16 text-center"
-                                    >
-                                        <Loader2
-                                            size={20}
-                                            className="mx-auto animate-spin text-[var(--primary)]"
-                                        />
-                                        <p className="mt-3 text-sm text-[var(--text-muted)]">
-                                            Loading tasks...
-                                        </p>
-                                    </td>
-                                </tr>
+                                <TableRowsSkeleton rows={6} columns={columnCount} />
                             ) : filteredTasks.length ? (
                                 filteredTasks.map((task) => {
                                     const status =
@@ -1519,10 +1507,7 @@ export default function Tasks() {
                                 >
                                     {creatingTask ? (
                                         <>
-                                            <Loader2
-                                                size={16}
-                                                className="animate-spin"
-                                            />
+                                            <Spinner size={16} />
                                             Creating...
                                         </>
                                     ) : (

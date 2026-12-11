@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ArrowRight, Check, Loader2, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, ShieldCheck } from "lucide-react";
 
 import {
     resendOtp as resendOtpRequest,
     verifyOtp as verifyOtpRequest,
 } from "../../services/auth.service.js";
+import Spinner from "../../components/common/Spinner";
 import AuthLayout, {
     AuthBanner,
     accentLinkStyle,
@@ -344,7 +345,7 @@ export default function VerifyOtp() {
                     >
                         {loading ? (
                             <>
-                                <Loader2 size={16} className="animate-spin" />
+                                <Spinner size={16} />
                                 Verifying...
                             </>
                         ) : (
@@ -378,7 +379,7 @@ export default function VerifyOtp() {
                         className="inline-flex items-center gap-1.5 font-semibold hover:underline disabled:cursor-not-allowed disabled:opacity-60"
                         style={accentLinkStyle}
                     >
-                        {resending && <Loader2 size={13} className="animate-spin" />}
+                        {resending && <Spinner size={13} />}
                         {resending ? "Sending..." : "Send a new code"}
                     </button>
                 )}

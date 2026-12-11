@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Check, Loader2, LockKeyhole } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, LockKeyhole } from "lucide-react";
 
 import { resetPassword } from "../../services/auth.service.js";
+import Spinner from "../../components/common/Spinner";
 import AuthLayout, {
   AuthBanner,
   PasswordInput,
@@ -255,7 +256,7 @@ export default function ResetPassword() {
             <span className="relative z-10 inline-flex items-center gap-2">
               {loading ? (
                 <>
-                  <Loader2 size={16} className="animate-spin" />
+                  <Spinner size={16} />
                   Updating password...
                 </>
               ) : (

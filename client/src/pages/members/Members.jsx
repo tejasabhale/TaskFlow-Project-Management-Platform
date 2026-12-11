@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { useWorkspace } from "../../hooks/useWorkspace.js";
+import { MembersSkeleton } from "../../components/common/Skeleton.jsx";
 import {
     addWorkspaceMember,
     updateWorkspaceMemberRole,
@@ -476,18 +477,8 @@ export default function Members() {
     /* Loading state */
     if (loading) {
         return (
-            <div
-                className={pageClass}
-                role="status"
-                aria-live="polite"
-            >
-                <div className="space-y-4">
-                    <div className="h-7 w-40 animate-pulse rounded-lg bg-[var(--surface-muted)]" />
-                    <div className="h-20 animate-pulse rounded-xl border border-[var(--border)] bg-[var(--surface)]" />
-                    <div className="h-72 animate-pulse rounded-xl border border-[var(--border)] bg-[var(--surface)]" />
-                </div>
-
-                <p className="sr-only">Loading members...</p>
+            <div className={pageClass}>
+                <MembersSkeleton />
             </div>
         );
     }

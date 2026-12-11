@@ -18,6 +18,7 @@ import {
 import { useWorkspace } from "../../hooks/useWorkspace.js";
 import { getProjects, createProject } from "../../services/project.service.js";
 import { getTasks } from "../../services/task.service.js";
+import { ProjectsGridSkeleton } from "../../components/common/Skeleton.jsx";
 
 const projectStatuses = ["Planning", "Active", "Completed", "Archived"];
 
@@ -639,26 +640,7 @@ export default function Projects() {
 
             {/* Project cards */}
             {loadingProjects ? (
-                <div
-                    className="rounded-xl border py-16 text-center"
-                    style={{
-                        background: "var(--surface)",
-                        borderColor: "var(--border)",
-                    }}
-                >
-                    <RefreshCw
-                        size={22}
-                        className="mx-auto animate-spin"
-                        style={{ color: "var(--primary)" }}
-                    />
-
-                    <p
-                        className="mt-3 text-sm"
-                        style={{ color: "var(--text-muted)" }}
-                    >
-                        Loading projects...
-                    </p>
-                </div>
+                <ProjectsGridSkeleton count={6} />
             ) : filteredProjects.length === 0 ? (
                 <div
                     className="rounded-xl border px-5 py-14 text-center"

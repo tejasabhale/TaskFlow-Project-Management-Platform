@@ -14,6 +14,7 @@ import { useWorkspace } from "../../hooks/useWorkspace.js";
 import { useAuth } from "../../hooks/useAuth.js";
 import { useTheme } from "../../hooks/useTheme.js";
 import HamburgerButton from "./HamburgerButton.jsx";
+import { Skeleton } from "../common/Skeleton.jsx";
 
 const pageTitles = [
   { path: "/dashboard/tasks", title: "Tasks" },
@@ -153,12 +154,16 @@ export default function AppTopbar({ sidebarOpen, onToggleSidebar }) {
 
         {/* Current page and workspace */}
         <div className="min-w-0 py-2">
-          <p
-            className="max-w-full truncate text-[11px] font-medium text-[var(--text-subtle)]"
-            title={workspaceName}
-          >
-            {workspaceName}
-          </p>
+          {workspaceLoading ? (
+            <Skeleton className="my-0.5 h-3.5 w-28 rounded" />
+          ) : (
+            <p
+              className="max-w-full truncate text-[11px] font-medium text-[var(--text-subtle)]"
+              title={workspaceName}
+            >
+              {workspaceName}
+            </p>
+          )}
 
           <AnimatePresence mode="wait" initial={false}>
             <motion.h1
