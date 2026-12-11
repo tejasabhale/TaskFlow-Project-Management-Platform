@@ -16,7 +16,7 @@ function Loader({ label = "Loading", variant = "dashboard" }) {
         role="status"
         aria-live="polite"
         aria-busy="true"
-        className="tf-loader-enter fixed inset-0 z-[100] flex min-h-[100dvh] flex-col bg-[var(--background)]"
+        className="fixed inset-0 z-[100] flex min-h-[100dvh] flex-col bg-[var(--background)]"
       >
         <span className="sr-only">{label}</span>
 
@@ -62,7 +62,7 @@ function Loader({ label = "Loading", variant = "dashboard" }) {
         role="status"
         aria-live="polite"
         aria-busy="true"
-        className="tf-loader-enter fixed inset-0 z-[100] flex min-h-[100dvh] flex-col overflow-hidden bg-[var(--background)]"
+        className="fixed inset-0 z-[100] flex min-h-[100dvh] flex-col overflow-hidden bg-[var(--background)]"
       >
         <span className="sr-only">{label}</span>
 
